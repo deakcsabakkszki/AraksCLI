@@ -22,6 +22,21 @@ namespace AraksCLI
             Console.WriteLine("1. feladat:");
             Console.WriteLine($"Az állományban {arLista.Count}db termék található.");
 
+            Console.Write("3. feladat: \nKérem adja meg egy termék kódját! ");
+            string bekertAdat = Console.ReadLine();
+            bool talalt = false;
+            foreach (var item in arLista)
+            {
+                if (item.Kod == bekertAdat)
+                {
+                    talalt = true;
+                    Console.WriteLine($"Termék neve: {item.Megnevezes}, átlagára 2024-ben: {((item.Januar + item.December) / 2.0):F1} Ft");
+                }
+            }
+            if (talalt == false)
+            {
+                Console.WriteLine("Nincs ilyen termék a listában :(");
+            }
 
         }
     }

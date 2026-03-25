@@ -16,7 +16,7 @@ namespace AraksCLI
         {
             string[] egySor = sor.Split('\t');
             Kod = egySor[0];
-            Megnevezes = egySor[1];
+            Megnevezes = egySor[1].Split(',')[0];
             December = int.Parse(egySor[2]);
             Januar = int.Parse(egySor[3]);
         }
